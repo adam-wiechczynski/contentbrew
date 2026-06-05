@@ -2,25 +2,73 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111827;
+  --coffeedesk-orange: #e5501d;
+  --coffeedesk-orange-hover: #c94619;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-coffeedesk: var(--coffeedesk-orange);
+  --color-coffeedesk-hover: var(--coffeedesk-orange-hover);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .heading-tight {
+    @apply font-bold tracking-tight text-gray-900;
+  }
+
+  .label-field {
+    @apply mb-3 block text-xs font-medium text-gray-500;
+  }
+
+  .card {
+    @apply rounded-xl bg-white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .card-result {
+    @apply overflow-hidden rounded-xl bg-white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-transparent bg-white text-gray-900 placeholder:text-gray-400 transition-all duration-200 focus:border-[#e5501d] focus:outline-none focus:ring-2 focus:ring-[#e5501d]/10;
+  }
+
+  .input-field-lg {
+    @apply w-full rounded-xl border border-transparent bg-white px-6 py-5 text-lg leading-relaxed text-gray-900 placeholder:text-gray-400 transition-all duration-200 focus:border-[#e5501d] focus:outline-none focus:ring-2 focus:ring-[#e5501d]/10;
+  }
+
+  .btn-primary {
+    @apply rounded-xl bg-[#e5501d] px-6 py-5 text-lg font-bold text-white transition-all duration-300 hover:bg-[#c94619] hover:shadow-[0_8px_28px_rgba(229,80,29,0.35)] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:border-gray-300 hover:bg-gray-50;
+  }
+
+  .post-content {
+    @apply text-base leading-loose whitespace-pre-wrap text-gray-700;
+  }
+
+  .text-muted {
+    @apply text-gray-500;
+  }
+
+  .text-body {
+    @apply text-gray-600 leading-relaxed;
+  }
 }
